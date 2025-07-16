@@ -1,13 +1,9 @@
 <!-- Container principal avec deux colonnes -->
-<div class="page-container">
-  <!-- Colonne gauche : Formulaire -->
+
   <div class="form-column">
     <mat-card class="inscription-card">
-      <mat-card-title class="main-title">
-        <mat-icon class="title-icon">event_available</mat-icon>
-        Rejoignez PrestaTime
-      </mat-card-title>
-      <p class="subtitle">Réservez vos rendez-vous en ligne en quelques clics</p>
+      <mat-card-title class="main-title">Inscription</mat-card-title>
+
       <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()" class="inscription-form">
 
         <!-- Nom complet -->
@@ -125,14 +121,3 @@
     </mat-card>
   </div>
 
-  <!-- Colonne droite : Image avec Angular Material -->
-  <div class="image-section">
-    <mat-card class="image-card">
-      <img mat-card-image src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="PrestaTime">
-      <mat-card-content>
-        <mat-card-title>Bienvenue sur PrestaTime</mat-card-title>
-        <mat-card-subtitle>Votre plateforme de réservation en ligne</mat-card-subtitle>
-      </mat-card-content>
-    </mat-card>
-  </div>
-</div>

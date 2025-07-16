@@ -1,0 +1,138 @@
+<!-- Container principal avec deux colonnes -->
+<div class="page-container">
+  <!-- Colonne gauche : Formulaire -->
+  <div class="form-column">
+    <mat-card class="inscription-card">
+      <mat-card-title class="main-title">
+        <mat-icon class="title-icon">event_available</mat-icon>
+        Rejoignez PrestaTime
+      </mat-card-title>
+      <p class="subtitle">Réservez vos rendez-vous en ligne en quelques clics</p>
+      <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()" class="inscription-form">
+
+        <!-- Nom complet -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Nom Complet</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <label>
+            <input matInput formControlName="nom">
+          </label>
+          <mat-error *ngIf="inscriptionForm.get('nom')?.hasError('required')">
+            Le nom est requis
+          </mat-error>
+          <mat-error *ngIf="inscriptionForm.get('nom')?.hasError('minlength')">
+            Minimum 2 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>E-mail</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <label>
+            <input matInput formControlName="email" type="email">
+          </label>
+          <mat-error *ngIf="inscriptionForm.get('email')?.hasError('required')">
+            L'email est requis
+          </mat-error>
+          <mat-error *ngIf="inscriptionForm.get('email')?.hasError('email')">
+            Email non valide
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Numéro de téléphone -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Numéro de téléphone</mat-label>
+          <mat-icon matPrefix>phone</mat-icon>
+          <label>
+            <input matInput formControlName="numTele" placeholder="06-xx-xx-xx-xx">
+          </label>
+          <mat-error *ngIf="inscriptionForm.get('numTele')?.hasError('required')">
+            Le numéro de téléphone est requis
+          </mat-error>
+          <mat-error *ngIf="inscriptionForm.get('numTele')?.hasError('pattern')">
+            Numéro de téléphone invalide (ex: 06-xx-xx-xx-xx)
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Mot de passe -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+          </label>
+          <mat-icon matSuffix (click)="togglePasswordVisibility()" class="password-toggle">
+            {{hidePassword ? 'visibility_off' : 'visibility'}}
+          </mat-icon>
+          <mat-error *ngIf="inscriptionForm.get('password')?.hasError('required')">
+            Le mot de passe est requis
+          </mat-error>
+          <mat-error *ngIf="inscriptionForm.get('password')?.hasError('minlength')">
+            Minimum 6 caractères
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Confirmation mot de passe -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Confirmer le mot de passe</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <label>
+            <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirm_password">
+          </label>
+          <mat-icon matSuffix (click)="toggleConfirmPasswordVisibility()" class="password-toggle">
+            {{hideConfirmPassword ? 'visibility_off' : 'visibility'}}
+          </mat-icon>
+          <mat-error *ngIf="inscriptionForm.get('confirm_password')?.hasError('required')">
+            Veuillez confirmer votre mot de passe
+          </mat-error>
+          <mat-error *ngIf="inscriptionForm.hasError('passwordMismatch') && inscriptionForm.get('confirm_password')?.touched">
+            Les mots de passe ne correspondent pas
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Sélection du rôle -->
+        <div class="role-selection">
+          <mat-label class="role-label">Rôle</mat-label>
+          <mat-radio-group formControlName="role" class="role-radio-group">
+            <mat-radio-button value="client" class="role-option">Client(e)</mat-radio-button>
+            <mat-radio-button value="prestataire" class="role-option">Prestataire</mat-radio-button>
+          </mat-radio-group>
+          <mat-error *ngIf="inscriptionForm.get('role')?.hasError('required') && inscriptionForm.get('role')?.touched">
+            Veuillez sélectionner un rôle
+          </mat-error>
+        </div>
+
+        <!-- Bouton de soumission -->
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="inscriptionForm.invalid"
+          class="submit-button">
+          S'inscrire
+        </button>
+
+        <!-- Lien de connexion -->
+        <div class="login-link-container">
+          <p class="login-text">
+            Vous avez déjà un compte ?
+            <a routerLink="/login" class="login-link">Connectez-vous</a>
+          </p>
+        </div>
+
+      </form>
+    </mat-card>
+  </div>
+
+  <!-- Colonne droite : Image avec Angular Material -->
+  <div class="image-section">
+    <mat-card class="image-card">
+      <img mat-card-image src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="PrestaTime">
+      <mat-card-content>
+        <mat-card-title>Bienvenue sur PrestaTime</mat-card-title>
+        <mat-card-subtitle>Votre plateforme de réservation en ligne</mat-card-subtitle>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

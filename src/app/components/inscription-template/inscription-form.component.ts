@@ -40,6 +40,7 @@ export class InscriptionComponent {
   isLoading = false;
 
   constructor(
+
     private fb: FormBuilder,
     private inscriptionService: InscriptionService,
     private router: Router

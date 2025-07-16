@@ -1,123 +1,124 @@
-<!-- Container principal avec deux colonnes -->
+<!-- src/app/components/inscription.component.html -->
+<div class="inscription-container">
+  <mat-card class="inscription-card">
+    <mat-card-header>
+      <mat-card-title>Inscription</mat-card-title>
+    </mat-card-header>
 
-  <div class="form-column">
-    <mat-card class="inscription-card">
-      <mat-card-title class="main-title">Inscription</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()">
 
-      <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()" class="inscription-form">
-
-        <!-- Nom complet -->
-        <mat-form-field appearance="fill" class="full-width">
-          <mat-label>Nom Complet</mat-label>
-          <mat-icon matPrefix>person</mat-icon>
+        <!-- Nom Complet -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nom complet</mat-label>
           <label>
-            <input matInput formControlName="nom">
+            <input
+              matInput
+              formControlName="nomComplet"
+              placeholder="Entrez votre nom">
           </label>
-          <mat-error *ngIf="inscriptionForm.get('nom')?.hasError('required')">
-            Le nom est requis
-          </mat-error>
-          <mat-error *ngIf="inscriptionForm.get('nom')?.hasError('minlength')">
-            Minimum 2 caractères
+          <mat-error *ngIf="inscriptionForm.get('nomComplet')?.invalid && inscriptionForm.get('nomComplet')?.touched">
+            {{ getErrorMessage('nomComplet') }}
           </mat-error>
         </mat-form-field>
 
-        <!-- Email -->
-        <mat-form-field appearance="fill" class="full-width">
+        <!-- E-mail -->
+        <mat-form-field appearance="outline" class="full-width">
           <mat-label>E-mail</mat-label>
-          <mat-icon matPrefix>email</mat-icon>
           <label>
-            <input matInput formControlName="email" type="email">
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="Entrez une adresse email valide">
           </label>
-          <mat-error *ngIf="inscriptionForm.get('email')?.hasError('required')">
-            L'email est requis
-          </mat-error>
-          <mat-error *ngIf="inscriptionForm.get('email')?.hasError('email')">
-            Email non valide
+          <mat-error *ngIf="inscriptionForm.get('email')?.invalid && inscriptionForm.get('email')?.touched">
+            {{ getErrorMessage('email') }}
           </mat-error>
         </mat-form-field>
 
         <!-- Numéro de téléphone -->
-        <mat-form-field appearance="fill" class="full-width">
+        <mat-form-field appearance="outline" class="full-width">
           <mat-label>Numéro de téléphone</mat-label>
-          <mat-icon matPrefix>phone</mat-icon>
           <label>
-            <input matInput formControlName="numTele" placeholder="06-xx-xx-xx-xx">
+            <input
+              matInput
+              type="tel"
+              formControlName="telephone"
+              placeholder="Entrez votre numéro (facultatif)">
           </label>
-          <mat-error *ngIf="inscriptionForm.get('numTele')?.hasError('required')">
-            Le numéro de téléphone est requis
-          </mat-error>
-          <mat-error *ngIf="inscriptionForm.get('numTele')?.hasError('pattern')">
-            Numéro de téléphone invalide (ex: 06-xx-xx-xx-xx)
+          <mat-error *ngIf="inscriptionForm.get('telephone')?.invalid && inscriptionForm.get('telephone')?.touched">
+            {{ getErrorMessage('telephone') }}
           </mat-error>
         </mat-form-field>
 
         <!-- Mot de passe -->
-        <mat-form-field appearance="fill" class="full-width">
+        <mat-form-field appearance="outline" class="full-width">
           <mat-label>Mot de passe</mat-label>
-          <mat-icon matPrefix>lock</mat-icon>
           <label>
-            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="motDePasse"
+              placeholder="Entrez votre mot de passe">
           </label>
-          <mat-icon matSuffix (click)="togglePasswordVisibility()" class="password-toggle">
-            {{hidePassword ? 'visibility_off' : 'visibility'}}
-          </mat-icon>
-          <mat-error *ngIf="inscriptionForm.get('password')?.hasError('required')">
-            Le mot de passe est requis
-          </mat-error>
-          <mat-error *ngIf="inscriptionForm.get('password')?.hasError('minlength')">
-            Minimum 6 caractères
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hidePassword"
+            type="button">
+            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="inscriptionForm.get('motDePasse')?.invalid && inscriptionForm.get('motDePasse')?.touched">
+            {{ getErrorMessage('motDePasse') }}
           </mat-error>
         </mat-form-field>
 
-        <!-- Confirmation mot de passe -->
-        <mat-form-field appearance="fill" class="full-width">
+        <!-- Confirmer mot de passe -->
+        <mat-form-field appearance="outline" class="full-width">
           <mat-label>Confirmer le mot de passe</mat-label>
-          <mat-icon matPrefix>lock</mat-icon>
           <label>
-            <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirm_password">
+            <input
+              matInput
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+              formControlName="confirmerMotDePasse"
+              placeholder="Confirmez votre mot de passe">
           </label>
-          <mat-icon matSuffix (click)="toggleConfirmPasswordVisibility()" class="password-toggle">
-            {{hideConfirmPassword ? 'visibility_off' : 'visibility'}}
-          </mat-icon>
-          <mat-error *ngIf="inscriptionForm.get('confirm_password')?.hasError('required')">
-            Veuillez confirmer votre mot de passe
-          </mat-error>
-          <mat-error *ngIf="inscriptionForm.hasError('passwordMismatch') && inscriptionForm.get('confirm_password')?.touched">
-            Les mots de passe ne correspondent pas
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="hideConfirmPassword = !hideConfirmPassword"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hideConfirmPassword"
+            type="button">
+            <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="inscriptionForm.get('confirmerMotDePasse')?.invalid && inscriptionForm.get('confirmerMotDePasse')?.touched">
+            {{ getErrorMessage('confirmerMotDePasse') }}
           </mat-error>
         </mat-form-field>
 
-        <!-- Sélection du rôle -->
+        <!-- Rôle -->
         <div class="role-selection">
-          <mat-label class="role-label">Rôle</mat-label>
-          <mat-radio-group formControlName="role" class="role-radio-group">
-            <mat-radio-button value="client" class="role-option">Client(e)</mat-radio-button>
-            <mat-radio-button value="prestataire" class="role-option">Prestataire</mat-radio-button>
+          <mat-radio-group formControlName="role" class="role-group">
+            <mat-radio-button value="client" color="primary">Client</mat-radio-button>
+            <mat-radio-button value="prestataire" color="primary">Prestataire</mat-radio-button>
           </mat-radio-group>
-          <mat-error *ngIf="inscriptionForm.get('role')?.hasError('required') && inscriptionForm.get('role')?.touched">
-            Veuillez sélectionner un rôle
-          </mat-error>
         </div>
 
-        <!-- Bouton de soumission -->
+        <!-- Bouton d'inscription -->
         <button
           mat-raised-button
           color="primary"
           type="submit"
-          [disabled]="inscriptionForm.invalid"
-          class="submit-button">
-          S'inscrire
+          class="submit-button full-width"
+          [disabled]="isLoading">
+          <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+          {{ isLoading ? 'Inscription...' : 'S\'inscrire' }}
         </button>
-
-        <!-- Lien de connexion -->
-        <div class="login-link-container">
-          <p class="login-text">
-            Vous avez déjà un compte ?
-            <a routerLink="/login" class="login-link">Connectez-vous</a>
-          </p>
-        </div>
-
       </form>
-    </mat-card>
-  </div>
-
+    </mat-card-content>
+  </mat-card>
+</div>

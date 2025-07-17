@@ -1,10 +1,33 @@
-<app-navbar></app-navbar>
-<main class="main">
-  <div class="content">
-    <div class="left-side">
-      <h1></h1>
-      <p></p>
-    </div>
-  </div>
-</main>
-<router-outlet />
+<h2 class="title">Prestataires
+recommandés</h2>
+<div class="grid">
+<div *ngFor="let provider of providers"
+class="card">
+<h2>{{ provider.name }}</h2>
+<p class="subtitle">{{ provider.title }}</p>
+<p class="stars">
+<span *ngFor="let star of
+getStars(provider.rating)">
+{{ star }}
+</span>
+({{ provider.reviews }} avis)
+</p>
+<p><mat-icon>location_on</mat-icon> {{
+provider.location }}</p>
+<p>
+<mat-icon>miscellaneous_services</maticon>
+  Service : {{ provider.service }} ;
+</p>
+<p>
+<mat-icon>attach_money</mat-icon>
+Price : 99 {{ provider.price }}
+</p>
+<p><mat-icon>calendar_today</mat-icon>
+{{ provider.availability }}</p>
+<div class="buttons">
+<button>Reserver maintenant</button>
+<button class="secondary">Voir plus
+infos</button>
+</div>
+</div>
+</div>

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+/*import { TestBed } from '@angular/core/testing';
 
 import { InscriptionService } from './inscription.service';
 
@@ -14,3 +14,4 @@ describe('InscriptionService', () => {
     expect(service).toBeTruthy();
   });
 });
+*/

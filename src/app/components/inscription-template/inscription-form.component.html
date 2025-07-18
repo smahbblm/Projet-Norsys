@@ -1,4 +1,4 @@
-<!-- src/app/components/inscription.component.html -->
+
 <div class="inscription-container">
   <mat-card class="inscription-card">
     <mat-card-header>
@@ -6,9 +6,9 @@
     </mat-card-header>
 
     <mat-card-content>
-      <form [formGroup]="inscriptionForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="inscriptionForm" >
 
-        <!-- Nom Complet -->
+
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Nom complet</mat-label>
           <label>
@@ -22,7 +22,7 @@
           </mat-error>
         </mat-form-field>
 
-        <!-- E-mail -->
+
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>E-mail</mat-label>
           <label>
@@ -37,7 +37,7 @@
           </mat-error>
         </mat-form-field>
 
-        <!-- Numéro de téléphone -->
+
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Numéro de téléphone</mat-label>
           <label>
@@ -52,7 +52,7 @@
           </mat-error>
         </mat-form-field>
 
-        <!-- Mot de passe -->
+
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Mot de passe</mat-label>
           <label>
@@ -76,7 +76,7 @@
           </mat-error>
         </mat-form-field>
 
-        <!-- Confirmer mot de passe -->
+
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Confirmer le mot de passe</mat-label>
           <label>
@@ -100,7 +100,7 @@
           </mat-error>
         </mat-form-field>
 
-        <!-- Rôle -->
+
         <div class="role-selection">
           <mat-radio-group formControlName="role" class="role-group">
             <mat-radio-button value="client" color="primary">Client</mat-radio-button>
@@ -108,15 +108,16 @@
           </mat-radio-group>
         </div>
 
-        <!-- Bouton d'inscription -->
+
         <button
           mat-raised-button
-          color="primary"
+
           type="submit"
-          class="submit-button full-width"
-          [disabled]="isLoading">
-          <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
-          {{ isLoading ? 'Inscription...' : 'S\'inscrire' }}
+          class="submit-button full-width">
+          <!--[disabled]="isLoading"-->
+          <!--<mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>-->
+          <!--{{ isLoading ? 'Inscription...' : 'S\'inscrire' }}-->
+          S'inscrire
         </button>
       </form>
     </mat-card-content>

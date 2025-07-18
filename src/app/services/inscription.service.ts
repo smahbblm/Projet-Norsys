@@ -1,4 +1,4 @@
-// src/app/services/inscription.service.ts
+/*
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
@@ -87,3 +87,5 @@ export class InscriptionService {
     return throwError(() => new Error(errorMessage));
   }
 }
+
+*/

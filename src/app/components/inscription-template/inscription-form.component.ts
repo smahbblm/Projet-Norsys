@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+/*import {RouterOutlet} from '@angular/router';*/
 
 // Angular Material Imports
 import { MatCardModule } from '@angular/material/card';
@@ -14,7 +15,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // Services
-import { InscriptionService } from '../../services/inscription.service';
+//import { InscriptionService } from '../../services/inscription.service';
 
 @Component({
   selector: 'app-inscription',
@@ -28,7 +29,8 @@ import { InscriptionService } from '../../services/inscription.service';
     MatButtonModule,
     MatIconModule,
     MatRadioModule,
-    MatProgressSpinnerModule
+    //MatProgressSpinnerModule,
+
   ],
   templateUrl: './inscription-form.component.html',
   styleUrls: ['./inscription-form.component.css']
@@ -42,7 +44,7 @@ export class InscriptionComponent {
   constructor(
 
     private fb: FormBuilder,
-    private inscriptionService: InscriptionService,
+    /*private inscriptionService: InscriptionService,*/
     private router: Router
   ) {
     this.inscriptionForm = this.fb.group({
@@ -86,7 +88,7 @@ export class InscriptionComponent {
     }
     return '';
   }
-
+/*
   onSubmit() {
     if (this.inscriptionForm.valid) {
       this.isLoading = true;
@@ -116,4 +118,6 @@ export class InscriptionComponent {
       control?.markAsTouched({ onlySelf: true });
     });
   }
-}
+};
+*/
+};

@@ -1,0 +1,22 @@
+.search-container {
+  text-align: center;
+  margin-top: 6.25rem;
+
+}
+
+.search-fields {
+  display: flex;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+mat-form-field {
+  width: 15.625rem;
+}
+
+button {
+  height: 3.5rem;
+  border-radius: 0.313rem;
+}

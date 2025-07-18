@@ -1,0 +1,20 @@
+<div class="search-container">
+  <h1>Réservez-vous en toute liberté</h1>
+
+  <div class="search-fields">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom ou catégorie de prestataire</mat-label>
+      <input matInput [(ngModel)]="prestataire">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ville ou code postal</mat-label>
+      <input matInput [(ngModel)]="villeOuCode">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" (click)="rechercher()">
+      <mat-icon>search</mat-icon>
+      Rechercher
+    </button>
+  </div>
+</div>

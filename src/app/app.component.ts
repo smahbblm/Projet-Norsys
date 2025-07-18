@@ -3,12 +3,12 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import {NavbarComponent} from './components/navbar/navbar.component';
 import {RouterOutlet} from '@angular/router';
-import {PrestataireCartesComponent} from './components/prestataire-cartes/prestataire-cartes.component';
+import { SearchBarComponent } from './components/search-bar/search-bar.component'; // adapte le chemin
 
 @Component({
 selector: 'app-root',
-standalone: true,
-  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,PrestataireCartesComponent ], 
+standalone: true, // <-- très important
+  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,SearchBarComponent],
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })

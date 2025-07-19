@@ -13,7 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-
+import{NavbarComponent} from '../navbar/navbar.component';
 // Services
 //import { InscriptionService } from '../../services/inscription.service';
 
@@ -29,6 +29,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatButtonModule,
     MatIconModule,
     MatRadioModule,
+    NavbarComponent,
     //MatProgressSpinnerModule,
 
   ],

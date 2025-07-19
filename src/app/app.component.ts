@@ -11,8 +11,7 @@ import { SearchBarComponent } from './components/search-bar/search-bar.component
 selector: 'app-root',
 standalone: true,
   imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,PrestataireCartesComponent ,InscriptionFormComponent],
-standalone: true, // <-- très important
-  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,SearchBarComponent],
+
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })

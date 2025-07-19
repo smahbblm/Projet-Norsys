@@ -59,7 +59,7 @@
   text-transform: none;
   letter-spacing: 0.5px;
   background-color:var(--mat-sys-primary ,#241CFF);
-  color: white;
+    color: white;
 }
 
 .submit-button:disabled {

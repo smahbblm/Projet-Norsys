@@ -3,12 +3,12 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import {NavbarComponent} from './components/navbar/navbar.component';
 import {RouterOutlet} from '@angular/router';
-
+import {PrestataireCartesComponent} from './components/prestataire-cartes/prestataire-cartes.component';
 
 @Component({
 selector: 'app-root',
 standalone: true,
-  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet],
+  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,PrestataireCartesComponent ], 
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })

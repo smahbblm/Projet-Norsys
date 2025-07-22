@@ -1,0 +1,42 @@
+.primary-card {
+  display: flex;
+  justify: center;
+  align-items: center;
+  min-height: 31.25rem;
+  max-width: 27.5rem;
+  margin: 15rem auto;
+  border-radius: 0.75rem;
+  border: solid var(--mat-sys-primary);
+  background-color: var(--mat-sys-accent);
+  box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.15);
+}
+
+.custom-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  color: var(--mat-sys-primary);
+}
+
+.champs-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card-form {
+  width: 70%;
+  height: 100%;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  border: 0.1rem solid var(--mat-sys-primary);
+  margin: 1rem;
+}
+
+.button-blue {
+  background-color: var(--mat-sys-primary) !important;
+  color: white !important;
+}

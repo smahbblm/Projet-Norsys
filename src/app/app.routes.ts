@@ -1,9 +1,7 @@
 
 import { Routes } from '@angular/router';
-import { InscriptionComponent } from './components/inscription-template/inscription-form.component';
+import{LoginComponent} from './components/login/login.component';
 
 export const routes: Routes = [
-  { path: 'inscription', component: InscriptionComponent },
-
-  { path: '**', redirectTo: '/inscription' }
-];
+  {path:"",component: LoginComponent}
+  ];

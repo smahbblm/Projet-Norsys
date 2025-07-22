@@ -14,7 +14,8 @@ standalone: true,
   imports: [CommonModule,HttpClientModule, MatIconModule, RouterOutlet,NavbarComponent,InscriptionComponent],
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
-})
+})wq
+
 export class AppComponent {
 providers = [
   {

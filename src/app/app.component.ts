@@ -8,13 +8,14 @@ import { HttpClientModule } from '@angular/common/http';
 import {PrestataireCartesComponent} from './components/prestataire-cartes/prestataire-cartes.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 
+
 @Component({
 selector: 'app-root',
 standalone: true,
   imports: [CommonModule,HttpClientModule, MatIconModule, RouterOutlet,NavbarComponent,InscriptionComponent],
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
-})wq
+})
 
 export class AppComponent {
 providers = [

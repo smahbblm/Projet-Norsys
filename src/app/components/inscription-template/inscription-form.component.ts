@@ -1,11 +1,8 @@
-// src/app/components/inscription.component.ts
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-/*import {RouterOutlet} from '@angular/router';*/
-
-// Angular Material Imports
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -14,8 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import{NavbarComponent} from '../navbar/navbar.component';
-// Services
-//import { InscriptionService } from '../../services/inscription.service';
+
 
 @Component({
   selector: 'app-inscription',
@@ -30,7 +26,7 @@ import{NavbarComponent} from '../navbar/navbar.component';
     MatIconModule,
     MatRadioModule,
     NavbarComponent,
-    //MatProgressSpinnerModule,
+
 
   ],
   templateUrl: './inscription-form.component.html',
@@ -45,7 +41,6 @@ export class InscriptionComponent {
   constructor(
 
     private fb: FormBuilder,
-    /*private inscriptionService: InscriptionService,*/
     private router: Router
   ) {
     this.inscriptionForm = this.fb.group({
@@ -89,36 +84,6 @@ export class InscriptionComponent {
     }
     return '';
   }
-/*
-  onSubmit() {
-    if (this.inscriptionForm.valid) {
-      this.isLoading = true;
-      const formData = this.inscriptionForm.value;
 
-      this.inscriptionService.inscrireUtilisateur(formData).subscribe({
-        next: (response) => {
-          console.log('Inscription réussie:', response);
-          this.isLoading = false;
-          // Rediriger vers la page de connexion
-          this.router.navigate(['/login']);
-        },
-        error: (error) => {
-          console.error('Erreur d\'inscription:', error);
-          this.isLoading = false;
-          // Afficher un message d'erreur à l'utilisateur
-        }
-      });
-    } else {
-      this.markFormGroupTouched();
-    }
-  }
 
-  private markFormGroupTouched() {
-    Object.keys(this.inscriptionForm.controls).forEach(field => {
-      const control = this.inscriptionForm.get(field);
-      control?.markAsTouched({ onlySelf: true });
-    });
-  }
-};
-*/
 };

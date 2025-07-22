@@ -1,4 +1,10 @@
 
+
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+:root {
+  --mat-sys-primary: #2196f3; /* bleu */
+  /*--mat-sys-accent: #e3f2fd;  /* couleur d’arrière-plan */
+}
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 

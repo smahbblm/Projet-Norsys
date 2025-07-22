@@ -2,16 +2,16 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import {NavbarComponent} from './components/navbar/navbar.component';
+import{InscriptionComponent} from './components/inscription-template/inscription-form.component';
 import {RouterOutlet} from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
 import {PrestataireCartesComponent} from './components/prestataire-cartes/prestataire-cartes.component';
-import { InscriptionFormComponent } from './components/inscription-form/inscription-form.component';
-import { SearchBarComponent } from './components/search-bar/search-bar.component'; // adapte le chemin
+import { SearchBarComponent } from './components/search-bar/search-bar.component';
 
 @Component({
 selector: 'app-root',
 standalone: true,
-  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,PrestataireCartesComponent ,InscriptionFormComponent],
-
+  imports: [CommonModule,HttpClientModule, MatIconModule, RouterOutlet,NavbarComponent,InscriptionComponent],
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })

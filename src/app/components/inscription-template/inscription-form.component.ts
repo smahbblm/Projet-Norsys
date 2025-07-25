@@ -10,7 +10,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import{NavbarComponent} from '../navbar/navbar.component';
 
 
 @Component({
@@ -25,7 +24,7 @@ import{NavbarComponent} from '../navbar/navbar.component';
     MatButtonModule,
     MatIconModule,
     MatRadioModule,
-    NavbarComponent,
+
 
 
   ],

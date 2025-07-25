@@ -1,18 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import {NavbarComponent} from './components/navbar/navbar.component';
-import{InscriptionComponent} from './components/inscription-template/inscription-form.component';
 import {RouterOutlet} from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
-import {PrestataireCartesComponent} from './components/prestataire-cartes/prestataire-cartes.component';
-import { SearchBarComponent } from './components/search-bar/search-bar.component';
 
 
 @Component({
 selector: 'app-root',
 standalone: true,
-  imports: [CommonModule,HttpClientModule, MatIconModule, RouterOutlet,NavbarComponent,InscriptionComponent],
+  imports: [CommonModule, MatIconModule, RouterOutlet],
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })

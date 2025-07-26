@@ -4,12 +4,12 @@ import {PrestataireCartesComponent} from '../prestataire-cartes/prestataire-cart
 import { SearchBarComponent } from '../search-bar/search-bar.component';
 
 @Component({
-  selector: 'app-page-acceuil',
+  selector: 'app-home-page',
   imports: [SearchBarComponent ,PrestataireCartesComponent,NavbarComponent],
-  templateUrl: './page-acceuil.component.html',
-  styleUrl: './page-acceuil.component.css'
+  templateUrl: './home-page.component.html',
+  styleUrl: './home-page.component.css'
 })
-export class PageAcceuilComponent {
+export class HomePageComponent {
 
 
 

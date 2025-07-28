@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import {NavbarComponent} from './components/navbar/navbar.component';
 import {RouterOutlet} from '@angular/router';
-import { SearchBarComponent } from './components/search-bar/search-bar.component'; // adapte le chemin
+
 
 @Component({
 selector: 'app-root',
-standalone: true, // <-- très important
-  imports: [CommonModule, MatIconModule, NavbarComponent, RouterOutlet,SearchBarComponent],
+standalone: true,
+  imports: [CommonModule, MatIconModule, RouterOutlet],
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })
+
 export class AppComponent {
 providers = [
   {

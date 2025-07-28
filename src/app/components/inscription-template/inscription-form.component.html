@@ -1,0 +1,123 @@
+
+<div class="inscription-container">
+  <mat-card class="inscription-card">
+    <mat-card-header>
+      <mat-card-title>Inscription</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="inscriptionForm" >
+
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nom complet</mat-label>
+          <label>
+            <input
+              matInput
+              formControlName="nomComplet"
+              placeholder="Entrez votre nom">
+          </label>
+          <mat-error *ngIf="inscriptionForm.get('nomComplet')?.invalid && inscriptionForm.get('nomComplet')?.touched">
+            {{ getErrorMessage('nomComplet') }}
+          </mat-error>
+        </mat-form-field>
+
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-mail</mat-label>
+          <label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="Entrez une adresse email valide">
+          </label>
+          <mat-error *ngIf="inscriptionForm.get('email')?.invalid && inscriptionForm.get('email')?.touched">
+            {{ getErrorMessage('email') }}
+          </mat-error>
+        </mat-form-field>
+
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Numéro de téléphone</mat-label>
+          <label>
+            <input
+              matInput
+              type="tel"
+              formControlName="telephone"
+              placeholder="Entrez votre numéro (facultatif)">
+          </label>
+          <mat-error *ngIf="inscriptionForm.get('telephone')?.invalid && inscriptionForm.get('telephone')?.touched">
+            {{ getErrorMessage('telephone') }}
+          </mat-error>
+        </mat-form-field>
+
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <label>
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="motDePasse"
+              placeholder="Entrez votre mot de passe">
+          </label>
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hidePassword"
+            type="button">
+            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="inscriptionForm.get('motDePasse')?.invalid && inscriptionForm.get('motDePasse')?.touched">
+            {{ getErrorMessage('motDePasse') }}
+          </mat-error>
+        </mat-form-field>
+
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirmer le mot de passe</mat-label>
+          <label>
+            <input
+              matInput
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+              formControlName="confirmerMotDePasse"
+              placeholder="Confirmez votre mot de passe">
+          </label>
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="hideConfirmPassword = !hideConfirmPassword"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hideConfirmPassword"
+            type="button">
+            <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="inscriptionForm.get('confirmerMotDePasse')?.invalid && inscriptionForm.get('confirmerMotDePasse')?.touched">
+            {{ getErrorMessage('confirmerMotDePasse') }}
+          </mat-error>
+        </mat-form-field>
+
+
+        <div class="role-selection">
+          <mat-radio-group formControlName="role" class="role-group">
+            <mat-radio-button value="client" color="primary">Client</mat-radio-button>
+            <mat-radio-button value="prestataire" color="primary">Prestataire</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+
+        <button
+          mat-raised-button
+          color="primary "
+          type="submit"
+          class="submit-button full-width">
+
+          S'inscrire
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

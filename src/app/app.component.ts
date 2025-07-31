@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import {RouterOutlet} from '@angular/router';
 
-
 @Component({
 selector: 'app-root',
 standalone: true,
@@ -11,7 +10,6 @@ standalone: true,
 templateUrl: './app.component.html',
 styleUrls: ['./app.component.css']
 })
-
 export class AppComponent {
 providers = [
   {

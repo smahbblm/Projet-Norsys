@@ -1,0 +1,51 @@
+
+<mat-card  class="primary-card">
+
+  <mat-card-header>
+    <mat-card-title class="custom-title" >Connexion</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content class="card-form">
+    <form  [formGroup]="connexionForm" (ngSubmit)="onSubmit()"   class="champs-column">
+      <mat-form-field appearance="outline">
+
+        <mat-label>E-mail</mat-label>
+        <input  matInput formControlName="email"  type="email" placeholder="Entrez une adress mail valide">
+        <mat-error *ngIf="hasError('email')">
+          {{getErrorMessage('email')}}
+        </mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" >
+        <mat-label>Mot de passe </mat-label>
+        <input matInput formControlName="password" type="password" placeholder="Entrer votre mot de pass">
+        <mat-error *ngIf="hasError('password') ">
+          {{getErrorMessage('password')}}
+        </mat-error>
+      </mat-form-field>
+
+
+      <div class="form-option">
+
+        <mat-checkbox formControlName="remember" class="remember-checkbox" >Se souvenir de moi</mat-checkbox>
+
+        <a mat-button routerlink="/password-oublier" color="primary" class="forget-password-link">
+          Mot de pass oublié ?
+        </a>
+      </div>
+
+      <button mat-raised-button
+              type="submit"
+              color="primary"
+              class="button-blue"
+              [disabled]="isLoading   || !connexionForm.valid" >
+
+        {{isLoading ? 'connexion en cours...': 'Se connecte'}}
+      </button>
+      <mat-error *ngIf="loginError" class="login-error">
+        {{loginError}}
+      </mat-error>
+    </form>
+  </mat-card-content>
+</mat-card>
